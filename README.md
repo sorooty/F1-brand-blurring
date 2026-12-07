@@ -32,8 +32,17 @@ TODO
 
 ## Quickstart
 
-TODO: commands from Phase 1 (install, test, Docker build).
+Requires [uv](https://docs.astral.sh/uv/) and Docker.
+
+```bash
+uv sync                      # create .venv from uv.lock
+uv run pre-commit install    # run the gates on every commit
+uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
+docker build -f docker/Dockerfile -t brandblur .
+```
+
+Design decisions live in [`docs/adr/`](docs/adr/).
 
 ## Data policy
 
-The repo uses synthetic data, public logo datasets and fictitious brands only. See `docs/adr/`.
+The repo uses synthetic data, public logo datasets and fictitious brands only. See [ADR 0003](docs/adr/0003-data-policy.md).
