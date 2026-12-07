@@ -13,9 +13,12 @@ dist/
 .env.*
 
 # -- private data (copyright), never public
-data/
+data/*
+!data/*.dvc
+!data/.gitignore
 models/
 mlruns/
 *.mp4
 *.mov
 *.mkv
+configs/*.local.yaml

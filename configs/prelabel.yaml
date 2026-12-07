@@ -1,0 +1,8 @@
+# Class-agnostic proposals: the operator sets the brand in CVAT.
+# For known real brands, add classes in a git-ignored configs/prelabel.local.yaml.
+checkpoint: google/owlv2-base-patch16-ensemble
+revision: cfd3195ba4ea9592eec887ded089f4c08eff231d
+threshold: 0.1
+nms_iou: 0.5
+classes:
+  logo: [logo, brand logo, sponsor logo]

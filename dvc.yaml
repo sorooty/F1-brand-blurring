@@ -1,0 +1,17 @@
+# Private data pipeline. Inputs are tracked with `dvc add` (see docs/dataset.md).
+stages:
+  prelabel:
+    cmd: uv run --group label python -m brandblur.dataset.prelabel --frames data/frames --config configs/prelabel.yaml --out data/prelabels.json
+    deps:
+      - data/frames
+      - configs/prelabel.yaml
+      - src/brandblur/dataset/prelabel.py
+    outs:
+      - data/prelabels.json
+  split:
+    cmd: uv run python -m brandblur.dataset.split --coco data/annotations.json --out data/splits
+    deps:
+      - data/annotations.json
+      - src/brandblur/dataset/split.py
+    outs:
+      - data/splits

@@ -17,9 +17,11 @@ Allowed by default: MIT, BSD, Apache-2.0. LGPL only when dynamically linked and 
 | Ultralytics YOLO | AGPL-3.0 | Excluded. |
 | Grounding DINO, OWLv2, SAM 2 | Apache-2.0 | Check weight licenses at download. |
 | supervision, CVAT, ONNX Runtime | MIT | |
-| PyAV | BSD-3-Clause | PyPI wheels (19.0.2) bundle FFmpeg libraries under LGPL-3.0+, dynamically linked. Do not swap in a GPL FFmpeg build. |
+| PyAV | BSD-3-Clause | PyPI wheels (19.0.2) bundle FFmpeg libraries reported as LGPL-3.0+, but also expose `libx264` and `libx265` (GPL). Use LGPL or BSD encoders (`mpeg4`, `libsvtav1`, `libvpx-vp9`, `h264_nvenc`) until a legal review of the wheel build. |
 | OpenCV | Apache-2.0 | SIFT patent expired in 2020. |
 | MLflow, DVC | Apache-2.0 | |
+| PyTorch, torchvision, transformers | BSD-style, Apache-2.0 | |
+| OWLv2 weights (`google/owlv2-base-patch16-ensemble`) | Apache-2.0 | |
 
 ## Consequences
 

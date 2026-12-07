@@ -8,8 +8,11 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "av>=19.0.2",
     "numpy>=2.5.5",
     "opencv-python-headless>=5.1.0.95",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
 ]
 
 [build-system]
@@ -17,11 +20,20 @@ requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
+data = [
+    "dvc>=3.67.1",
+]
 dev = [
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "types-pyyaml>=6.0.12.20261206",
+]
+label = [
+    "torch>=2.14.1,<2.15",
+    "torchvision>=0.29.1",
+    "transformers>=5.26.0",
 ]
 
 # -- quality
@@ -44,7 +56,34 @@ strict = true
 python_version = "3.12"
 files = ["src"]
 
+[[tool.mypy.overrides]]
+# Ships no py.typed; analyze its sources instead of treating it as Any.
+module = ["torchvision.*"]
+follow_untyped_imports = true
+
 [tool.pytest]
 testpaths = ["tests"]
-addopts = ["--strict-markers", "--strict-config", "-ra"]
+addopts = ["--strict-markers", "--strict-config", "-ra", "-m", "not model"]
+markers = ["model: downloads and runs a pretrained model, run with -m model"]
 xfail_strict = true
+
+# -- torch: CUDA 13.0 wheels on Windows (local RTX), CPU wheels elsewhere (CI, containers)
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
+torchvision = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -33,6 +33,18 @@ Synthetic benchmark, 1280x720, 8 fictitious brands, 1 to 3 logos per frame, 200 
 
 Reproduce: `uv run python bench/run_baseline.py --frames 200 --seed 0`. Timings on a laptop CPU, single thread.
 
+Pre-labels for the dataset (OWLv2 text prompts, class-agnostic, so brand errors are not counted), 100 frames per row, RTX 4050:
+
+| OWLv2 pre-labels, scenario | Recall | Precision | Mean IoU | Masked coverage | ms/frame |
+|---|---|---|---|---|---|
+| clean | 0.98 | 0.99 | 0.95 | 0.99 | 707 |
+| + perspective | 0.99 | 0.94 | 0.94 | 1.00 | 698 |
+| + motion blur | 0.95 | 0.97 | 0.92 | 0.99 | 719 |
+| + occlusion | 0.80 | 0.98 | 0.94 | 0.83 | 755 |
+| + JPEG (full) | 0.80 | 0.95 | 0.92 | 0.88 | 783 |
+
+Reproduce: `uv run python bench/run_prelabel.py --frames 100 --seed 0`.
+
 ## Limits
 
 Baseline (SIFT + RANSAC):
@@ -44,12 +56,18 @@ Baseline (SIFT + RANSAC):
 
 These limits set the bar for the trained detector.
 
+Pre-labeling (OWLv2): finds logos, not brands; occlusion is its main failure; about 0.7 s per frame, so it labels sampled frames, not full races.
+
+## Dataset
+
+Frames from local footage, OWLv2 pre-labels, correction in CVAT, COCO export, split by race (no near-duplicate leakage), versioned with DVC. See [docs/dataset.md](docs/dataset.md) and [ADR 0004](docs/adr/0004-dataset.md).
+
 ## Quickstart
 
 Requires [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
-uv sync                      # create .venv from uv.lock
+uv sync --all-groups         # .venv from uv.lock, ML and data tools included
 uv run pre-commit install    # run the gates on every commit
 uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
 docker build -f docker/Dockerfile -t brandblur .

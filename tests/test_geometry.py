@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from brandblur.geometry import Box, iou, quad_mask, quad_to_box
+from brandblur.geometry import Box, box_to_quad, iou, quad_mask, quad_to_box
 
 
 def quad(*pts: tuple[float, float]) -> np.ndarray:
@@ -35,3 +35,7 @@ def test_quad_mask_clipped_to_frame() -> None:
     assert mask.dtype == np.bool_
     assert mask[:4, :4].all()
     assert not mask[6:, 6:].any()
+
+
+def test_box_to_quad_round_trip() -> None:
+    assert quad_to_box(box_to_quad(Box(1, 2, 3, 4))) == Box(1, 2, 3, 4)

@@ -47,6 +47,12 @@ def quad_to_box(quad: Quad) -> Box:
     return Box(float(x0), float(y0), float(x1), float(y1))
 
 
+def box_to_quad(box: Box) -> Quad:
+    """Box corners in quad order: TL, TR, BR, BL."""
+    x0, y0, x1, y1 = box.x0, box.y0, box.x1, box.y1
+    return np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], dtype=np.float32)
+
+
 def iou(a: Box, b: Box) -> float:
     """Intersection over union, 0.0 when disjoint or both empty."""
     inter = Box(max(a.x0, b.x0), max(a.y0, b.y0), min(a.x1, b.x1), min(a.y1, b.y1)).area
