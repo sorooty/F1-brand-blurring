@@ -1,5 +1,7 @@
 # F1 Brand Blurring
 
+![F1 Brand Blurring: detect, track and blur regulated brands in race footage](docs/cover.svg)
+
 Detect, track and blur alcohol and tobacco brands in Formula 1 footage so broadcasts comply with the French Evin law.
 
 ## Problem
