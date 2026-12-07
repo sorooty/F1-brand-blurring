@@ -21,14 +21,28 @@ flowchart LR
 
 ## Results
 
-TODO: Phase 2, baseline vs trained detector on the synthetic benchmark.
+Synthetic benchmark, 1280x720, 8 fictitious brands, 1 to 3 logos per frame, 200 frames per row, seed 0. A detection is a true positive at box IoU >= 0.5 with the right brand. Masked coverage is the share of ground-truth logo pixels inside a predicted quad. Each row adds one hardship to the previous one.
 
-| Detector | Recall | Precision | Mean IoU | Masked coverage | ms/frame |
+| SIFT + RANSAC, scenario | Recall | Precision | Mean IoU | Masked coverage | ms/frame |
 |---|---|---|---|---|---|
+| clean | 0.99 | 0.84 | 0.98 | 0.99 | 101 |
+| + perspective | 0.62 | 0.94 | 0.95 | 0.63 | 100 |
+| + motion blur | 0.37 | 0.98 | 0.93 | 0.46 | 96 |
+| + occlusion | 0.18 | 0.97 | 0.90 | 0.23 | 92 |
+| + JPEG (full) | 0.15 | 0.97 | 0.89 | 0.18 | 91 |
+
+Reproduce: `uv run python bench/run_baseline.py --frames 200 --seed 0`. Timings on a laptop CPU, single thread.
 
 ## Limits
 
-TODO
+Baseline (SIFT + RANSAC):
+
+- Recall collapses under the conditions that matter: strong perspective, motion blur and occlusion leave too few matched keypoints for a homography.
+- Logos that share letters and fonts get confused (clean precision 0.84): a match on one brand's text fires on another.
+- At most one instance per brand per frame.
+- About 100 ms per 720p frame with 8 templates, too slow for a full race at 50 fps without batching.
+
+These limits set the bar for the trained detector.
 
 ## Quickstart
 
